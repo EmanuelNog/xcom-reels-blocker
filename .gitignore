@@ -1,0 +1,12 @@
+# secrets / internal state
+.amo-credentials
+.last_listed_ver
+.amo-upload-uuid
+
+# build outputs
+web-ext-artifacts/
+signed/
+*.xpi
+
+# python
+__pycache__/
