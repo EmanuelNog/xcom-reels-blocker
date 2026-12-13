@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CREDS = os.path.join(HERE, ".amo-credentials")
 XPI   = os.path.join(HERE, "xcom-reels-blocker.xpi")
 API   = "https://addons.mozilla.org/api/v5"
-SLUG  = "b174681e1fa84aceaef3"          # existing addon (created unlisted)
+SLUG  = "xcom-reels-blocker"           # custom slug (the hex id only worked before the slug was set)
 GUID  = "xcom-reels-blocker@local"
 # version always follows the packaging manifest — never restate it here
 VERSION = json.load(open(os.path.join(HERE, "manifest.json")))["version"]
