@@ -1,0 +1,64 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>reels viewer harness</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+  #strip { height: 100vh; width: 100vw; overflow-y: scroll; scroll-snap-type: y mandatory; }
+  .reel { height: 100vh; width: 100vw; scroll-snap-align: start; }
+  video { display: block; width: 100%; height: 100%; object-fit: contain; }
+  body.feed #strip { height: auto; overflow: visible; scroll-snap-type: none; }
+  body.feed .reel { height: auto; }
+  body.feed video { width: 200px; height: 120px; }
+</style>
+</head>
+<body>
+<div id="strip">
+  <div class="reel"><video id="v0" src="/reel.webm" muted playsinline></video></div>
+  <div class="reel"><video id="v1" src="/reel.webm" muted playsinline></video></div>
+  <div class="reel"><video id="v2" src="/reel.webm" muted playsinline></video></div>
+</div>
+<script>
+  // Mimics x.com's media viewer: a vertical scroll-snap strip of videos where
+  // the page advances to the next reel when the current video ends.
+  const q = new URLSearchParams(location.search);
+  const mode = q.get("mode") || "viewer";        // viewer | feed
+  const handler = q.get("handler") || "target";   // target | capture
+
+  window.__page = { advanced: false, endedSeen: 0, feedEnded: 0, scrollTop: 0, playError: null };
+  if (mode === "feed") document.body.classList.add("feed");
+
+  const strip = document.getElementById("strip");
+  const v = document.getElementById("v0");
+
+  const advance = () => {
+    window.__page.advanced = true;
+    strip.scrollTo({ top: strip.clientHeight, behavior: "instant" });
+  };
+
+  const onEnded = () => {
+    if (mode === "viewer") { window.__page.endedSeen++; advance(); }
+    else { window.__page.feedEnded++; }
+  };
+
+  // Two placements the real player could use:
+  //  target   -> listener added straight on the <video> (how React handles a
+  //              non-bubbling media event)
+  //  capture  -> document-level capture listener (fires before any target listener)
+  if (handler === "capture") document.addEventListener("ended", onEnded, true);
+  else v.addEventListener("ended", onEnded, false);
+
+  v.addEventListener("ended", () => { window.__page.directEnded = (window.__page.directEnded || 0) + 1; }, false);
+
+  setInterval(() => {
+    window.__page.scrollTop = strip.scrollTop;
+    window.__page.t = v.currentTime;
+    window.__page.dur = v.duration;
+    window.__page.paused = v.paused;
+  }, 200);
+
+  v.play().catch((e) => { window.__page.playError = String(e); });
+</script>
+</body>
+</html>

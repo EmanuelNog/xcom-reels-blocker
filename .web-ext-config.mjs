@@ -5,6 +5,8 @@ export default {
     "signed/**",
     "tools",
     "tools/**",
+    "tests",
+    "tests/**",
     "web-ext-artifacts",
     "web-ext-artifacts/**",
     "*.py",

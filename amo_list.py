@@ -13,7 +13,10 @@ XPI   = os.path.join(HERE, "xcom-reels-blocker.xpi")
 API   = "https://addons.mozilla.org/api/v5"
 SLUG  = "b174681e1fa84aceaef3"          # existing addon (created unlisted)
 GUID  = "xcom-reels-blocker@local"
-VERSION = "1.2.0"
+# version always follows the packaging manifest — never restate it here
+VERSION = json.load(open(os.path.join(HERE, "manifest.json")))["version"]
+
+NOTES = {"en-US": "Fixes auto-advance on the current x.com mediaviewer route."}
 
 NAME    = "x.com reels blocker"
 SUMMARY = ("Blocks x.com vertical video (reels) auto-advance: no swipe-to-next, "
@@ -88,7 +91,7 @@ def main():
 
     # 3. create the listed version
     body = json.dumps({"upload": uuid_, "license": LICENSE,
-                       "release_notes": {"en-US": "Public store release."}}).encode()
+                       "release_notes": NOTES}).encode()
     st, resp = req("POST", f"{API}/addons/addon/{SLUG}/versions/", token, body,
                    {"Content-Type": "application/json"})
     if st not in (201, 202):

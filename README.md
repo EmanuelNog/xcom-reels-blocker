@@ -33,9 +33,9 @@ and it stays there.
 ## How it works
 
 x.com's immersive media viewer is a vertical scroll-snap strip, and x.com
-advances it programmatically when a video ends. The extension finds the strip
-by **behaviour, not class names** (x.com is a virtual DOM that regenerates
-its class names on every render):
+advances it when a video ends. The extension finds the strip by **behaviour,
+not class names** (x.com is a virtual DOM that regenerates its class names on
+every render):
 
 - the strip = a wide element whose computed `scroll-snap-type` contains `y`
   and whose content overflows vertically
@@ -45,11 +45,29 @@ its class names on every render):
   open
 - a `MutationObserver` re-applies the lock on every re-render
 
+Auto-advance is killed one layer earlier: the active video is **paused a
+fraction of a second before it ends** (frame-accurate via
+`requestVideoFrameCallback`, with a `timeupdate` fallback), so the `ended`
+event never fires and no player handler can move to the next reel. Listener
+order at the media element cannot be relied on — at `AT_TARGET` the capture
+flag does not reorder listeners, so an earlier-registered page listener always
+wins; not-ending is the only order-independent guarantee. Inline feed videos
+are left alone: they end normally, so their replay/loop UI still works.
+
+The viewer is recognised by its route (`/mediaviewer`, any capitalisation) and
+by structure (a video covering most of the viewport), so a future route rename
+cannot silently disable the extension.
+
 No permissions beyond the x.com content script. No data collection, no
 network requests, nothing leaves your browser.
 
 ## Development
 
+- `python3 tests/run_guard_test.py` — behaviour test for the guard: loads
+  `blocker.js` as a content script (isolated JS world) into a harness page that
+  reproduces the viewer (scroll-snap strip + advance-on-ended) and asserts the
+  advance is blocked on the viewer routes and *not* blocked on the feed. Needs
+  `chromium`, `ffmpeg` and python `websockets`.
 - `web-ext lint` / `web-ext build` — packaging (ignores configured in
   `.web-ext-config.mjs`)
 - `python3 tools/generate_icons.py` — regenerates the icons (blocked-play

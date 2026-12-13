@@ -10,3 +10,6 @@ signed/
 
 # python
 __pycache__/
+
+# test harness output
+tests/.generated/
