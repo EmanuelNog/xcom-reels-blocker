@@ -20,15 +20,19 @@ and it stays there.
 
 ## Install
 
-- **From AMO (recommended)** — desktop and Firefox for Android:
+- **From AMO (desktop and Firefox for Android 120+)** —
   <https://addons.mozilla.org/en-US/firefox/addon/xcom-reels-blocker/>
-- **From a file** — grab a signed `.xpi` from
+  (on Android the listing is also at `/en-US/android/addon/xcom-reels-blocker/`;
+  the manifest's `browser_specific_settings.gecko_android` is what makes AMO list it
+  for Android — without it AMO treats the add-on as desktop-only)
+- **From a file (desktop only)** — grab a signed `.xpi` from
   [Releases](https://github.com/EmanuelNog/xcom-reels-blocker/releases) and
-  install it:
-  - Desktop: `about:addons` → gear icon → *Install Add-On From File…*
-  - Android: Settings → About Firefox → tap the Firefox logo 5–7× →
-    Advanced → *Install extension from file* (the flag resets on app restart;
-    re-tap if the entry is missing)
+  install it: `about:addons` → gear icon → *Install Add-On From File…*
+- **Firefox for Android release does not offer "Install extension from file"**
+  (that entry is Nightly/debug-build only; the About-Firefox logo tap on 162 release
+  unlocks nothing else). Install from AMO; for development on an emulator/device use a
+  temporary add-on over the remote-debugging protocol — recipe in
+  [docs/android-emulator-proof.md](docs/android-emulator-proof.md).
 
 ## How it works
 

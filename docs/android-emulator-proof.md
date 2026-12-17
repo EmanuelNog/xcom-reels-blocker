@@ -59,3 +59,26 @@ case where the page MUST still get `ended`).
 
 Full pitfall list: skill `firefox-android-rdp-devtools`, section "Emulator instead of the
 phone (AVD) — and what breaks there".
+
+## 4. AMO install on Firefox for Android **release** (1.2.3)
+
+1.2.2 could not be installed from AMO on Firefox Android release: its manifest had no
+`browser_specific_settings.gecko_android`, so AMO reported
+`compatibility: {"firefox": {"min": "115.0", "max": "*"}}` with **no `android` entry**
+(AMO only lists an add-on for Android when that object is present). 1.2.3 adds
+`"gecko_android": {"strict_min_version": "120.0"}` (file id 5422129, 25,383 bytes,
+`sha256:59dfce74…00cf4`).
+
+On the same emulator, Firefox Android 162.0.1 release:
+
+- opened `https://addons.mozilla.org/en-US/android/addon/xcom-reels-blocker/` → blue
+  **Add to Firefox** button (1.2.3 now listed for Android);
+- tapped it → Firefox dialog **"Add x.com reels blocker"** with
+  *Access your data for x.com* and **Cancel / Add** (`a7.png`);
+- tapped **Add** → *"x.com reels blocker was added"* (`a8.png`), page shows **Remove**;
+- profile afterwards: `extensions/xcom-reels-blocker@local.xpi` (25,383 bytes, AMO-signed,
+  `META-INF/`) registered in `extensions.json`, manifest `version: 1.2.3` with
+  `gecko_android: {"strict_min_version": "120.0"}`.
+
+So the release-channel install path is AMO (there is no "Install extension from file" on
+release); the RDP temporary add-on above stays the dev/testing path.

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "x.com reels blocker",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "description": "Blocks x.com vertical video (reels) auto-advance: locks the media viewer scroll strip so swiping/scroll-to-next is impossible, and stops videos from auto-advancing when they end. Structural detection — no class-name matching.",
   "icons": {
     "48": "icons/icon-48.png",
@@ -22,6 +22,9 @@
       "data_collection_permissions": {
         "required": ["none"]
       }
+    },
+    "gecko_android": {
+      "strict_min_version": "120.0"
     }
   }
 }

@@ -7,6 +7,8 @@ export default {
     "tools/**",
     "tests",
     "tests/**",
+    "docs",
+    "docs/**",
     "web-ext-artifacts",
     "web-ext-artifacts/**",
     "*.py",

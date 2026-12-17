@@ -16,7 +16,7 @@ GUID  = "xcom-reels-blocker@local"
 # version always follows the packaging manifest — never restate it here
 VERSION = json.load(open(os.path.join(HERE, "manifest.json")))["version"]
 
-NOTES = {"en-US": "Fixes auto-advance on the current x.com mediaviewer route."}
+NOTES = {"en-US": "Firefox for Android support: adds browser_specific_settings.gecko_android so the extension is listed and installable on Firefox for Android."}
 
 NAME    = "x.com reels blocker"
 SUMMARY = ("Blocks x.com vertical video (reels) auto-advance: no swipe-to-next, "
